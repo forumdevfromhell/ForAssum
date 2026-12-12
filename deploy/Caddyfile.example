@@ -1,0 +1,14 @@
+# Replace forum.example.org with a domain you control.
+# Install this on the Linux HOST, not in the assembly guest.
+# Public traffic 443 -> Caddy -> 127.0.0.1:9099 -> ServerOS guest:8080.
+# WARNING: prototype authentication is NOT internet-hardened. Test/private use only.
+forum.example.org {
+    reverse_proxy 127.0.0.1:9099 {
+        transport http {
+            versions 1.1
+            keepalive off
+            dial_timeout 5s
+            response_header_timeout 20s
+        }
+    }
+}

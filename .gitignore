@@ -1,0 +1,9 @@
+# Generated source builds and test output
+**/build/
+**/__pycache__/
+*.pyc
+# Never commit real deployment or forum-user state
+state/
+**/state/
+*.log
+# Do NOT ignore client/, server/, src/, tests/, tools/: this is the actual code!

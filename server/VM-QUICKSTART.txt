@@ -1,0 +1,25 @@
+FORASSUM SERVER OS v0.2 / AUTONET
+
+HOST REQUIREMENTS: x86-64 QEMU, Python3, binutils, clang, lld-link, gcc
+BUILD: ./build.sh
+TEST: ./smoke-test.sh
+REAL VM TEST: ./smoke-test-qemu.sh
+BIOS: ./run.sh
+UEFI: ./run-uefi.sh
+QEMU USER NETWORK: http://127.0.0.1:9099/ on host
+CLIENT OS URL (two QEMU user NAT instances): http://10.0.2.2:9099/
+
+VIRT-MANAGER / LIBVIRT NAT NETWORK:
+  NIC TYPE: Intel E1000 (NOT virtio, rtl8139)
+  NETWORK: DHCP-enabled 192.168.x.x (e.g. 192.168.122.x)
+  BOOT: UEFI/BIOS from build/forassum-server-live.iso
+  STATE DISK: build/forum-data.img (raw, IDE primary master, writable)
+  SERVER ADDRESS: printed on guest screen via DHCP
+  URL FROM SAME NETWORK: http://<GUEST-IP>:8080/
+
+DHCP obtains IP, subnet mask, gateway, DNS at BOOT ONLY.
+If no DHCP server replies, FALLBACK 10.0.2.15 is used with explicit warning.
+A DHCP lease does NOT arrange NAT/host port forwarding; configure separately.
+No actual VM boot or DHCP success has been verified in this container.
+NO REAL HARDWARE NETWORK DRIVERS EXCEPT E1000. NO TLS. NO AUTH.
+KEEP THIS FORUM ON AN ISOLATED EXPERIMENTAL NETWORK.
