@@ -1,4 +1,4 @@
-# ForAssum DualOS v0.22.8 — TCP reassembly queue lifecycle repair
+# ForAssum DualOS v0.22.8 - TCP reassembly queue lifecycle repair
 
 This release builds on the supplied v0.22.7 source. Navigator and its TCP/TLS/browser logic remain x86-64 Assembly. C is confined to the existing UEFI loader and host-side test harnesses.
 
